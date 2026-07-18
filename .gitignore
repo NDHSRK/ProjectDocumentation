@@ -1,0 +1,24 @@
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# VS Code settings
+.vscode/
+.history/
+
+# whitelist settings.json, which is optimized for markdown
+!.vscode/launch.json
+
+# Temporary files
+*.tmp
+*.log
+
+# Generated files (if you export Markdown to HTML/PDF)
+*.html
+*.pdf
+
+# Node modules (if you use markdown tooling like remark or docsify)
+node_modules/
+
+# Backup files
+*~
