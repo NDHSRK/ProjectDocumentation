@@ -1,7 +1,8 @@
 # Software Project Documentation
 This project contains documentation for NDHS software projects related to FTC and their status within a particular timeframe.
 
-**Raspberry Pi and VSCode**\
+**Raspberry Pi and VSCode**
+
 Start with the document "Develop Python in VSCode on Windows" the proceed to the document "Setting up a more substantial Python project".
 
 To put your project under git source control, start with the document "Github from Raspberry Pi". This document contains references to the other documents "Github security" and "Publish to Github organization".
