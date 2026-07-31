@@ -36,9 +36,7 @@ From the point of view of software design I was not happy with the way I archite
 
 There are two FSM implementations: an FSM for a subset of intake as a TeleOp OpMode and an implementation in IntelliJ that can be used for prototyping an testing. The Powerpoint presentation contains details and the names of the Github repositories.
 
-**STOPPED HERE 7/30/2026**
-
-**5. Test AprilTag reading from a webcam**
+**5. Test AprilTag reading from a webcam (ready to test)**
 
 In past games we've included AprilTag recognition using a webcam and the FTC SDK VisionPortal. To retest AprilTag recognition and it accuracy, use the sample TeleOp OpMode ConceptAprilTagLocalization and pay attention to the many options that are commented out.
 
@@ -46,16 +44,18 @@ For the Decode game, the AprilTag library utilizes the 36h11 tag family. In the 
 
 Follow the usual method of copying the example OpMode into our teamcode/teleop/sample package.
 
-**6. Automatic thresholding**
+**STOPPED HERE 7/31/2026**
 
-Reacting to different lighting conditions is always a challenge with image recognition in OpenCV. Working with a custom Python application for the Limelight, I started a project last summer to find the optimal OpenCV settings dynamically. But the Limelight is less than ideal for custom software development (in spite of our success in 2025 - I can go over the reasons). I'd like someone who is interested in OpenCV help to port this project to Java so that we can run it with a webcam.
+**6. Automatic thresholding (work in progress)**
 
-As an alternative, and probably of higher priority, we can adapt the IntelliJ threshold tester to run on Android Studio as a TeleOp OpMode where the driver adjusts the threshold values (grayscale or HSV) with the gamepad and the program displays the results on the Driver Station. There is code from CenterStage that will serve as a base:
- 1. public class PixelCountRendering implements CameraStreamRendering (grayscale)
- 2. public class BackdropPixelRendering implements CameraStreamRendering BackdropPixelRendering (red channel grayscale)
+Reacting to different lighting conditions is always a challenge with image recognition in OpenCV. Working with a custom Python application for the Limelight, I started a project in summer 2025 to find the optimal OpenCV settings dynamically. But the Limelight is less than ideal for custom software development (in spite of our success in 2025 - I can go over the reasons).
 
-**Status unknown**
-**7. General-purpose Turret**
+It's better to put the adjustments to the OpenCV settings that are affected by lighting into an OpMode that a driver can run
+during the initialization phase of Autonomous. There's precedent for this: for the CenterStage game we had an OpMode called the PixelCountViewer that gave the driver a way of setting grayscale thresholding parameters via the gamepad buttons, reviewing the effect on the OpenCV transformation of a webcam image on the Driver Station, and saving the parameters to an XML file that would be read by the Autonomous OpMode.
+
+I would propose two TeleOp OpModes: one for grayscale and one for color. The underlying code can be ported from the offline thresholding tester in IntelliJ.
+
+**7. General-purpose Turret (status unknown**
 
 I'd like to see us make a hardware/software toolkit from one or both of our turret designs. In the interest of generality we can use a TeleOp OpMode to isolate the testing of the turret from the position of the robot on the field and its distance to a target. A gamepad will be sufficient for a driver to select an angle.
 
