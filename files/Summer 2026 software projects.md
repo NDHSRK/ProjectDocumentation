@@ -40,17 +40,22 @@ There are two FSM implementations: an FSM for a subset of intake as a TeleOp OpM
 
 **5. Test AprilTag reading from a webcam**
 
-In past games we've included AprilTag recognition using a webcam and the FTC SDK VisionPortal. Resurrect this code and test it for angle/distance accuracy.
+In past games we've included AprilTag recognition using a webcam and the FTC SDK VisionPortal. To retest AprilTag recognition and it accuracy, use the sample TeleOp OpMode ConceptAprilTagLocalization and pay attention to the many options that are commented out.
+
+For the Decode game, the AprilTag library utilizes the 36h11 tag family. In the FTC Software Development Kit (SDK), teams can call getCurrentGameTagLibrary() to automatically load the specific seasonal AprilTags into their robot's vision processor.
+
+Follow the usual method of copying the example OpMode into our teamcode/teleop/sample package.
 
 **6. Automatic thresholding**
 
-Reacting to different lighting conditions is always a challenge with image recognition in OpenCV. Working with a custom Python application for the Limelight, I started a project last summer to find the optimal OpenCV settings dynamically. But the Limelight is less than ideal for custom software development (in spite of our success last year - I can go over the reasons). I'd like someone who is interested in OpenCV help to port this project to Java so that we can run it with a webcam. As an alternative, and probably
-of higher priority, we can adapt the IntelliJ threshold tester to run on Android Studio as a TeleOp OpMode where the driver adjusts the threshold values (grayscale or HSV) with the gamepad and the program displays the results on the Driver station. There is code from CenterStage that will serve as a base:
+Reacting to different lighting conditions is always a challenge with image recognition in OpenCV. Working with a custom Python application for the Limelight, I started a project last summer to find the optimal OpenCV settings dynamically. But the Limelight is less than ideal for custom software development (in spite of our success in 2025 - I can go over the reasons). I'd like someone who is interested in OpenCV help to port this project to Java so that we can run it with a webcam.
+
+As an alternative, and probably of higher priority, we can adapt the IntelliJ threshold tester to run on Android Studio as a TeleOp OpMode where the driver adjusts the threshold values (grayscale or HSV) with the gamepad and the program displays the results on the Driver Station. There is code from CenterStage that will serve as a base:
  1. public class PixelCountRendering implements CameraStreamRendering (grayscale)
  2. public class BackdropPixelRendering implements CameraStreamRendering BackdropPixelRendering (red channel grayscale)
 
 **Status unknown**
-**7. Genral-purpose Turret**
+**7. General-purpose Turret**
 
 I'd like to see us make a hardware/software toolkit from one or both of our turret designs. In the interest of generality we can use a TeleOp OpMode to isolate the testing of the turret from the position of the robot on the field and its distance to a target. A gamepad will be sufficient for a driver to select an angle.
 
