@@ -1,6 +1,7 @@
 # Summer 2026 software projects
 
-Based on an NDHS email to the coaches and software captains of 4/10/2026.
+Based on an NDHS email to the coaches and software captains of 4/10/2026.\
+Latest update: 8/6/2026**
 
 Even though the ToyPicker project and the Raspberry Pi development environment are intertwined, I have chosen to document them separately because whatever we learn in working with the Raspberry Pi will also come into play in the 2027-2028 season, when the Raspberry Pi becomes the new FTC platform. To test the Raspberry Pi development environment I chose the object recognition portion of the ToyPicker and built a VSCode project around it, ObjectRecognitionXYZ_VSCode_RPi, and put it into Github under the NDHSRK organization.
 
@@ -44,16 +45,18 @@ For the Decode game, the AprilTag library utilizes the 36h11 tag family. In the 
 
 Follow the usual method of copying the example OpMode into our teamcode/teleop/sample package.
 
-**STOPPED HERE 7/31/2026**
-
-**6. Automatic thresholding (work in progress)**
+**6. Automatic thresholding (almost done except for the handling of regions of interest)**
 
 Reacting to different lighting conditions is always a challenge with image recognition in OpenCV. Working with a custom Python application for the Limelight, I started a project in summer 2025 to find the optimal OpenCV settings dynamically. But the Limelight is less than ideal for custom software development (in spite of our success in 2025 - I can go over the reasons).
 
 It's better to put the adjustments to the OpenCV settings that are affected by lighting into an OpMode that a driver can run
 during the initialization phase of Autonomous. There's precedent for this: for the CenterStage game we had an OpMode called the PixelCountViewer that gave the driver a way of setting grayscale thresholding parameters via the gamepad buttons, reviewing the effect on the OpenCV transformation of a webcam image on the Driver Station, and saving the parameters to an XML file that would be read by the Autonomous OpMode.
 
-I would propose two TeleOp OpModes: one for grayscale and one for color. The underlying code can be ported from the offline thresholding tester in IntelliJ.
+Since we don't know what kind of image recognition will be required in the 2026-2027 game, I have implemented
+a basic pipeline that coverts a webcam image from color to grayscale and thresholds it using a value that can
+be set in an XML file. The code is in the Github repository FtcDecode_11.1.0_Post_Season in the file
+teamcode.teleop.opmodes.configure/SetGrayscaleThreshold.java and the related file GrayscaleThresholdProcessor,
+which conforms to the VisionPortal API.
 
 **7. General-purpose Turret (status unknown**
 
